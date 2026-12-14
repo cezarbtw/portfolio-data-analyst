@@ -42,7 +42,7 @@ function Home() {
       <Header />
 
       {/* Área de conteúdo centralizada (max-w ~1100px) */}
-      <main className="flex-1 max-w-[1100px] w-full mx-auto px-5 sm:px-8 pt-[56px] pb-8">
+      <main className="site-main">
         <Hero />
         <Projects />
         <Experience />

@@ -7,28 +7,6 @@ import ImageLightbox from '../components/ImageLightbox';
 import PixelIcon from '../components/PixelIcon';
 import NerPipelineSvg from '../components/NerPipelineSvg';
 
-/**
- * Destaca trechos marcados com [CONFIRMAR...] para facilitar revisão factual.
- */
-function renderConfirmedText(text) {
-  if (!text || typeof text !== 'string') return text;
-  const parts = text.split(/(\[CONFIRMAR[^\]]*\])/g);
-  return parts.map((part, idx) => {
-    if (part.startsWith('[CONFIRMAR')) {
-      return (
-        <span
-          key={idx}
-          className="text-[var(--accent)] font-medium"
-          title="Trecho aguardando confirmação com os dados originais"
-        >
-          {part}
-        </span>
-      );
-    }
-    return <React.Fragment key={idx}>{part}</React.Fragment>;
-  });
-}
-
 export default function ProjectDetail() {
   const { slug } = useParams();
   const projectIndex = projects.findIndex((p) => p.slug === slug);
@@ -78,7 +56,7 @@ export default function ProjectDetail() {
     <div className="min-h-screen flex flex-col bg-transparent text-[var(--ink)]">
       <Header />
 
-      <main className="flex-1 max-w-[1100px] w-full mx-auto px-5 sm:px-8 pt-[56px] pb-12 sm:pb-16">
+      <main className="flex-1 max-w-[1100px] w-full mx-auto px-5 sm:px-8 pt-[72px] pb-12 sm:pb-16">
         <div className="pt-8 sm:pt-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* ─── BLOCO 1: Título e Resumo (Topo esquerdo no desktop, Topo no mobile) ─── */}
@@ -138,7 +116,7 @@ export default function ProjectDetail() {
                       Meu papel
                     </dt>
                     <dd className="font-body text-[15px] text-[var(--ink)] leading-[1.5]">
-                      {renderConfirmedText(project.role)}
+                      {project.role}
                     </dd>
                   </div>
 
@@ -292,7 +270,7 @@ export default function ProjectDetail() {
                       {section.title}
                     </h2>
                     <p className="font-body text-[15px] sm:text-[16px] leading-[1.72] text-[var(--ink)]">
-                      {renderConfirmedText(section.content)}
+                      {section.content}
                     </p>
                   </section>
                 ))}

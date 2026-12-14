@@ -2,49 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ═════════════════════════════════════════════════════════════
-   REDESIGN — TOKENS EDITORIAL RETRÔ / TECH
-   Dark por padrão (#131316) com toggle para claro (#F8F8FA)
-   Destaque único: Coral #FF5C42 (dark) / #D9381E (light)
-   ═════════════════════════════════════════════════════════════ */
+/* Tokens shared by the home page and project details. */
 
 @layer base {
   :root {
-    color-scheme: dark;
-    --bg: #131316;
-    --surface: #18181D;
-    --surface-hover: #222229;
-    --line: #282830;
-    --ink: #F1F1F4;
-    --muted: #B0B0BC;
-    --accent: #FF5C42;
-    --accent-subtle: rgba(255, 92, 66, 0.12);
-    --map-stroke: rgba(244, 241, 234, 0.38);
+    color-scheme: light;
+    --bg: #f3f0e8;
+    --surface: #faf8f2;
+    --surface-hover: #eae6dc;
+    --line: #cfc9bb;
+    --ink: #1d302b;
+    --muted: #53645d;
+    --accent: #a7462e;
+    --accent-subtle: rgba(167, 70, 46, 0.10);
+    --map-stroke: rgba(29, 48, 43, 0.43);
     --map-fill: transparent;
-    --map-hover-fill: rgba(255, 92, 66, 0.25);
-    --header-height: 56px;
+    --map-hover-fill: rgba(167, 70, 46, 0.25);
+    --header-height: 72px;
   }
 
-  [data-theme="light"] {
-    color-scheme: light;
-    --bg: #F8F8FA;
-    --surface: #FFFFFF;
-    --surface-hover: #F0F0F4;
-    --line: #DFDFE7;
-    --ink: #121215;
-    --muted: #4A4A54;
-    --accent: #D9381E;
-    --accent-subtle: rgba(217, 56, 30, 0.10);
-    --map-stroke: rgba(18, 18, 18, 0.38);
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #172722;
+    --surface: #20332b;
+    --surface-hover: #2a4036;
+    --line: #486157;
+    --ink: #f4f0e6;
+    --muted: #b7c4b7;
+    --accent: #e8a184;
+    --accent-subtle: rgba(232, 161, 132, 0.12);
+    --map-stroke: rgba(244, 240, 230, 0.55);
     --map-fill: transparent;
-    --map-hover-fill: rgba(217, 56, 30, 0.25);
+    --map-hover-fill: rgba(232, 161, 132, 0.25);
   }
 
   html {
     scroll-behavior: smooth;
     background-color: var(--bg);
     color: var(--ink);
-    font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -57,10 +53,6 @@
     margin: 0;
     min-height: 100vh;
     overflow-x: clip;
-    /* Textura de ruído de película 4K orgânica e nítida (baseFrequency 1.35, 4 oitavas, opacidade 6%, tile 200px) */
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='0.06' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 200px 200px;
   }
 
   /* Foco visível acessível (contraste AA) */
@@ -83,9 +75,6 @@
   /* Textura de ruído de película 4K para elementos fixos como Header e Mobile Menu */
   .bg-noise {
     background-color: var(--bg);
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='0.06' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 200px 200px;
   }
 
   /* Sublinhado animado para links */

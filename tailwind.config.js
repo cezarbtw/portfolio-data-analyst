@@ -18,10 +18,10 @@ export default {
         'accent-subtle': 'var(--accent-subtle)',
       },
       fontFamily: {
-        display: ['"Chakra Petch"', 'system-ui', 'sans-serif'],
-        sans: ['"Schibsted Grotesk"', 'system-ui', '-apple-system', 'sans-serif'],
-        body: ['"Schibsted Grotesk"', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        display: ['"Newsreader"', 'Georgia', 'serif'],
+        sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        body: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       borderRadius: {
         DEFAULT: '0px',

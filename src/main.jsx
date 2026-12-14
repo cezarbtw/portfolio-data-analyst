@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import './index.css';
+import './redesign.css';
 import App from './App.jsx';
 
 function ScrollRestoration() {

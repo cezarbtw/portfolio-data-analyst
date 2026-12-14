@@ -1,74 +1,40 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import GoiasMap from './GoiasMap';
-import PixelIcon from './PixelIcon';
 
 export default function Hero() {
   return (
-    <section id="sobre" className="pt-8 sm:pt-12 pb-6 sm:pb-8 border-b border-[var(--line)]">
-      {/* ─── 1ª DOBRA: IDENTIDADE TIPOGRÁFICA CENTRALIZADA ─── */}
-      <div className="flex flex-col items-center text-center">
-        {/* 1. Nome em Chakra Petch */}
-        <h1 className="font-display font-bold text-[clamp(2.5rem,7.5vw,6rem)] tracking-tight leading-[1.08] text-[var(--ink)] max-w-[18ch] mx-auto break-words">
-          Abraão Leopoldino
-        </h1>
+    <section id="sobre" className="hero-section">
+      <div className="hero-topline">
+        <span>Portfólio / Abraão Leopoldino</span>
+        <span>Goiás, Brasil · {new Date().getFullYear()}</span>
+      </div>
 
-        {/* 2. Subtítulo em coral (único destaque colorido do cabeçalho hero) */}
-        <p className="mt-5 sm:mt-6 font-body font-medium text-[15px] sm:text-[17px] text-[var(--accent)] tracking-wide">
-          Analista de Dados · Business Intelligence · Goiás
-        </p>
+      <div className="hero-grid">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="status-dot" /> Analista de dados & Business Intelligence</p>
+          <h1>Dados que<br /><em>contam</em> o que<br />importa.</h1>
+          <p className="hero-intro">
+            Olá, sou Abraão. Transformo bases complexas em análises claras, da preparação dos dados à decisão que elas ajudam a tomar.
+          </p>
+          <div className="hero-actions">
+            <Link to="/#projetos" className="button-primary">Explorar projetos <span aria-hidden="true">↗</span></Link>
+            <a href="mailto:abraaocezarIL@outlook.com" className="text-link">Vamos conversar <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="hero-note">
+            <span className="note-number">01 / 03</span>
+            <span>Python, SQL e Power BI aplicados a dados públicos, auditoria e inteligência de negócio.</span>
+          </div>
+        </div>
 
-        {/* 3. Frase Curta (~58ch) */}
-        <p className="mt-4 sm:mt-5 font-body text-[15px] sm:text-[17px] leading-[1.8] text-[var(--ink)] max-w-[58ch] mx-auto">
-          Atuo na construção de esteiras ETL em Python, modelagem dimensional e relatórios analíticos no Power BI para o Portal do Cidadão no TCM-GO, consolidando indicadores dos 246 municípios goianos.
-        </p>
-
-        {/* 4. Links em Linha Centralizados com Ícones na Cor do Texto (coral só no hover) */}
-        <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-6 sm:gap-8 font-body font-medium text-[15px]">
-          <a
-            href="mailto:abraaocezarIL@outlook.com"
-            className="link-underline text-[var(--ink)] hover:text-[var(--accent)] transition-colors inline-flex items-center gap-2 group"
-          >
-            <PixelIcon name="mail" size={16} className="text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors" />
-            <span>E-mail</span>
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/cezarinaciol/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-underline text-[var(--ink)] hover:text-[var(--accent)] transition-colors inline-flex items-center gap-2 group"
-          >
-            <PixelIcon name="linkedin" size={16} className="text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors" />
-            <span>LinkedIn</span>
-            <span className="arrow-ext text-current text-[13px]">↗</span>
-          </a>
-
-          <a
-            href="https://github.com/cezarbtw"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-underline text-[var(--ink)] hover:text-[var(--accent)] transition-colors inline-flex items-center gap-2 group"
-          >
-            <PixelIcon name="github" size={16} className="text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors" />
-            <span>GitHub</span>
-            <span className="arrow-ext text-current text-[13px]">↗</span>
-          </a>
-
-          <a
-            href="#projetos"
-            className="link-underline text-[var(--ink)] hover:text-[var(--accent)] transition-colors inline-flex items-center gap-2 group"
-          >
-            <PixelIcon name="chart" size={16} className="text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors" />
-            <span>Power BI</span>
-            <span className="text-current text-[13px]">↓</span>
-          </a>
+        <div className="hero-visual" aria-label="Mapa interativo dos municípios de Goiás">
+          <div className="map-heading"><span>Campo de atuação</span><span>15°55′S · 50°08′W</span></div>
+          <GoiasMap />
+          <div className="map-footer"><strong>246</strong><span>municípios em Goiás<br />representados nos painéis do TCM-GO</span></div>
+          <span className="map-side-label" aria-hidden="true">GOIÁS / BRASIL</span>
         </div>
       </div>
-
-      {/* ─── 5. O MAPA CENTRALIZADO GRANDE (Protagonista com contraste corrigido) ─── */}
-      <div className="mt-8 sm:mt-10">
-        <GoiasMap />
-      </div>
+      <div className="hero-bottomline"><span>Dados públicos. Leitura clara.</span><span>Role para ver o trabalho ↓</span></div>
     </section>
   );
 }

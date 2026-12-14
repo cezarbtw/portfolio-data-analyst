@@ -55,10 +55,10 @@ export const projects = [
     ],
     summary: "Construção de esteiras ETL e relatórios analíticos no Power BI para a aba Meio Ambiente do Portal do Cidadão do TCM-GO. Os painéis consolidam indicadores de saneamento básico, resíduos sólidos, drenagem pluvial e governança dos 246 municípios do estado de Goiás.",
     caseStudy: {
-      problem: "Os dados de prestação de contas dos 246 municípios de Goiás apresentavam [CONFIRMAR: inconsistências de preenchimento, divergências de esquema e duplicidades], dificultando a consulta consolidada de saneamento básico.",
-      solution: "Desenvolvi pipelines em Python com Pandas para higienização dos dados e consultas SQL agregadas por município e ano. Em seguida, construí os relatórios no Power BI com medidas DAX exibindo séries de 2023 e 2024 frente à Média Goiana [CONFIRMAR: e cálculos de médias regionais e desvios].",
-      architecture: "Scripts em Python [CONFIRMAR: integrados a rotinas agendadas de ETL] alimentam uma modelagem tabular para cruzamento temporal entre 2023 e 2024 nos painéis da aba Meio Ambiente do Portal do Cidadão.",
-      results: "Disponibilização dos indicadores de meio ambiente dos 246 municípios goianos em cinco dimensões públicas [CONFIRMAR: permitindo aos cidadãos e ao corpo técnico do tribunal comparar desempenhos municipais com a média estadual]."
+      problem: "Indicadores ambientais dos 246 municípios de Goiás precisavam ser organizados para consulta em um mesmo portal.",
+      solution: "Desenvolvi pipelines em Python com Pandas para higienização dos dados e consultas SQL agregadas por município e ano. Em seguida, construí os relatórios no Power BI com medidas DAX exibindo séries de 2023 e 2024 frente à Média Goiana.",
+      architecture: "Scripts em Python alimentam uma modelagem tabular para cruzamento temporal entre 2023 e 2024 nos painéis da aba Meio Ambiente do Portal do Cidadão.",
+      results: "Indicadores de meio ambiente dos 246 municípios goianos apresentados em cinco dimensões públicas no Portal do Cidadão."
     }
   },
   {
@@ -82,10 +82,10 @@ export const projects = [
     shortSummary: "Automação concorrente em Python para validação da API de NER contra consultas SQL em bases orçamentárias do tribunal.",
     summary: "Automação em Python com processamento concorrente para validação da API de Reconhecimento de Entidades Nomeadas (NER) aplicada a extratos bancários e documentos contábeis públicos. Reconciliação de payloads JSON contra consultas SQL em bases orçamentárias.",
     caseStudy: {
-      problem: "A conferência manual das entidades extraídas pela API de NER em documentos contábeis e extratos bancários [CONFIRMAR: nomes, bancos, agências, contas, CPFs e valores] não acompanhava o volume contínuo de envios municipais [CONFIRMAR: e demandava centenas de horas da equipe de auditoria].",
+      problem: "Era necessário confrontar as entidades extraídas pela API de NER em documentos contábeis e extratos bancários com os registros disponíveis nas bases do tribunal.",
       solution: "Construí uma rotina em Python com processamento paralelo para consumir a API de NER, consultar as bases orçamentárias e contábeis em SQL e confrontar campo a campo cada payload JSON contra os registros oficiais.",
-      architecture: "Execução concorrente em Python com controle de requisições [CONFIRMAR: e tratamento de exceções], consultas SQL com leitura não bloqueante (nolock) em bases do tribunal (como COLARE e ORCAFI) e exportação de divergências em CSV e JSON.",
-      results: "Confronto automatizado das extrações da API de NER com as bases contábeis em CSV e JSON [CONFIRMAR: reduzindo o ciclo de homologação da API e apontando divergências cadastrais]."
+      architecture: "Execução concorrente em Python com controle de requisições, consultas SQL em bases do tribunal e exportação de divergências em CSV e JSON.",
+      results: "Confronto automatizado das extrações da API de NER com as bases contábeis, com saídas estruturadas em CSV e JSON."
     }
   },
   {
@@ -95,7 +95,7 @@ export const projects = [
     title: "Dashboard de Performance Comercial e Funil de Vendas",
     year: "2023",
     organization: "Projeto Analítico de Vendas",
-    role: "Desenvolvedor de BI [CONFIRMAR]",
+    role: "Desenvolvimento de BI",
     tools: "Power BI · DAX · Modelagem Star Schema",
     context: "Projeto Analítico de Vendas · Business Intelligence",
     isFeatured: false,
@@ -108,10 +108,10 @@ export const projects = [
     shortSummary: "Relatório executivo no Power BI com modelagem dimensional para análise de funil de vendas, cálculo de CAC e ticket médio.",
     summary: "Relatório executivo no Power BI para acompanhamento do ciclo de vendas e retorno por canal de aquisição. Apresenta cálculo de CAC, ticket médio, taxa de conversão e faturamento por canal de mídia.",
     caseStudy: {
-      problem: "[CONFIRMAR: Dificuldade na visualização clara das etapas do funil de vendas (lead até fechamento) e na comparação de retorno entre canais de aquisição.]",
-      solution: "Estruturei o relatório no Power BI [CONFIRMAR: em modelo dimensional Star Schema] com indicadores de CAC (R$ 612), ticket médio (R$ 14,96 Mil), taxa de conversão (8%), funil de vendas e métricas por canal.",
-      architecture: "[CONFIRMAR: Modelo estrela conectando tabela fato de vendas a dimensões de clientes, canais e datas], com cartões de KPIs no topo, gráfico de funil e barras por canal de aquisição.",
-      results: "Painel consolidado exibindo receita de R$ 374 Mil sobre 300 leads e 25 clientes, além das taxas entre etapas do funil [CONFIRMAR: identificando o canal de indicação com melhor retorno proporcional]."
+      problem: "O acompanhamento das etapas do funil e dos canais de aquisição exigia uma visão consolidada dos indicadores comerciais.",
+      solution: "Estruturei o relatório no Power BI com indicadores de CAC, ticket médio, taxa de conversão, funil de vendas e métricas por canal.",
+      architecture: "Painel com cartões de KPIs, gráfico de funil e barras por canal de aquisição.",
+      results: "Painel consolidado com receita, volume de leads, clientes e taxas entre etapas do funil."
     }
   },
   {
@@ -135,9 +135,9 @@ export const projects = [
     summary: "Processamento analítico de dados temporais de sinais biométricos coletados em tempo real. Implementação de filtros estatísticos de suavização por média móvel centrada e análise de dispersão.",
     caseStudy: {
       problem: "Sinais biométricos captados em vídeo apresentam alta variabilidade segundo a segundo, gerando ruído de transição que prejudica a leitura estatística contínua.",
-      solution: "Apliquei filtros estatísticos de média móvel centrada em Python para atenuar oscilações bruscas [CONFIRMAR: com janela de 9 quadros, normalização estatística e tabulação das probabilidades por segundo].",
-      architecture: "Processamento tabular das séries temporais em Pandas e NumPy [CONFIRMAR: com cálculo de variância e testes empíricos de tempo de resposta].",
-      results: "Estabilização das séries temporais com redução do ruído de transição [CONFIRMAR: facilitando a geração de gráficos de tendência ao longo de gravações contínuas]."
+      solution: "Apliquei filtros estatísticos de média móvel centrada em Python para atenuar oscilações bruscas.",
+      architecture: "Processamento tabular das séries temporais em Pandas e NumPy.",
+      results: "Séries temporais suavizadas para leitura contínua das medições."
     }
   },
   {
@@ -160,10 +160,10 @@ export const projects = [
     shortSummary: "Treinamento de modelo YOLOv8 para inspeção estrutural com extração de métricas de precisão, sensibilidade e estimativa dimensional.",
     summary: "Treinamento e validação de modelo YOLOv8 para identificação de patologias em imagens de inspeção civil, com extração de métricas de precisão (mAP), sensibilidade e estimativa dimensional.",
     caseStudy: {
-      problem: "A avaliação puramente qualitativa de imagens de inspeção estrutural dificulta o registro quantitativo [CONFIRMAR: e o acompanhamento histórico de índices de criticidade].",
-      solution: "Treinei um modelo YOLOv8 avaliado por Precision, Recall e mAP, integrado ao OpenCV [CONFIRMAR: com validação cruzada e estimativa de comprimento e área dos defeitos].",
-      architecture: "Pipeline de preparação de imagens [CONFIRMAR: anotação controlada, monitoramento de curvas de perda no treinamento e exportação em matrizes analíticas].",
-      results: "Extração estruturada de métricas quantitativas a partir de imagens de inspeção [CONFIRMAR: permitindo ordenar relatórios técnicos por gravidade estimada]."
+      problem: "A avaliação apenas qualitativa de imagens de inspeção estrutural dificulta o registro quantitativo dos defeitos encontrados.",
+      solution: "Treinei um modelo YOLOv8 avaliado por Precision, Recall e mAP, integrado ao OpenCV.",
+      architecture: "Pipeline de preparação de imagens, treinamento do modelo e avaliação das detecções.",
+      results: "Extração estruturada de métricas quantitativas a partir de imagens de inspeção."
     }
   },
   {
@@ -186,10 +186,10 @@ export const projects = [
     shortSummary: "Modelagem relacional normalizada (3FN) e consultas analíticas avançadas em SQL para acompanhamento de indicadores clínicos.",
     summary: "Modelagem relacional de banco de dados na terceira forma normal (3FN) e criação de consultas analíticas para acompanhamento de taxas operacionais de atendimento e produtividade médica.",
     caseStudy: {
-      problem: "[CONFIRMAR: Bases operacionais não otimizadas geravam lentidão ao extrair relatórios gerenciais de consultas, faltas e tempo de espera.]",
-      solution: "Modelei o banco de dados na terceira forma normal (3FN) em MySQL 8.0 e criei views analíticas com agregações [CONFIRMAR: e índices compostos em chaves estrangeiras e datas].",
-      architecture: "Banco MySQL 8.0 na 3FN com diagramação entidade-relacionamento e consultas de leitura [CONFIRMAR: sem lock de tabelas transacionais].",
-      results: "Base normalizada na 3FN com views para indicadores operacionais [CONFIRMAR: e redução no tempo de resposta das consultas analíticas]."
+      problem: "Os indicadores clínicos precisavam de um modelo relacional organizado para consultas e relatórios.",
+      solution: "Modelei o banco de dados na terceira forma normal (3FN) em MySQL 8.0 e criei views analíticas com agregações.",
+      architecture: "Banco MySQL 8.0 na 3FN com diagramação entidade-relacionamento e consultas de leitura.",
+      results: "Base normalizada na 3FN com views para indicadores operacionais."
     }
   }
 ];

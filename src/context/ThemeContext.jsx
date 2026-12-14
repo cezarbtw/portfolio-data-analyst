@@ -7,21 +7,15 @@ export function ThemeProvider({ children }) {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('theme');
       if (saved === 'light' || saved === 'dark') return saved;
-      // Dark por padrão conforme especificado no Brief
-      return 'dark';
+      return 'light';
     }
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'light') {
-      root.setAttribute('data-theme', 'light');
-      root.classList.remove('dark');
-    } else {
-      root.removeAttribute('data-theme');
-      root.classList.add('dark');
-    }
+    root.setAttribute('data-theme', theme);
+    root.classList.toggle('dark', theme === 'dark');
     localStorage.setItem('theme', theme);
   }, [theme]);
 
