@@ -12,7 +12,7 @@ export default function Skills() {
     <section id="competencias" className="skills-section section-pad">
       <div className="section-intro">
         <span className="section-index">03 / Competências</span>
-        <div><h2>Ferramentas a serviço <em>da pergunta.</em></h2><p>A escolha técnica começa pelo problema que os dados precisam resolver.</p></div>
+        <div><h2>Competências <em>técnicas.</em></h2><p>A escolha técnica começa pelo problema que os dados precisam resolver.</p></div>
       </div>
       <div className="skills-grid">
         {groups.map((group) => (

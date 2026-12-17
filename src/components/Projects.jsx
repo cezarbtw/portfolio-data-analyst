@@ -17,7 +17,7 @@ export default function Projects() {
       <div className="section-intro">
         <span className="section-index">01 / Projetos selecionados</span>
         <div>
-          <h2>Trabalho em <em>perspectiva.</em></h2>
+          <h2>Projetos de <em>dados.</em></h2>
           <p>Uma seleção de projetos em dados públicos, auditoria e BI. Cada caso mostra o contexto, a abordagem e o resultado.</p>
         </div>
       </div>
@@ -26,7 +26,7 @@ export default function Projects() {
         <div className="featured-copy">
           <div className="project-meta"><span>01 · Dados públicos</span><span>2024</span></div>
           <p className="project-kicker">Projeto em destaque / TCM-GO</p>
-          <h3>Painéis para o<br /><em>Portal do Cidadão.</em></h3>
+          <h3>Painéis para o<br /><em>Portal do Cidadão</em></h3>
           <p className="project-description">Indicadores de meio ambiente dos 246 municípios goianos reunidos em cinco dimensões para consulta e comparação no Portal do Cidadão.</p>
           <div className="project-tags"><span>Power BI</span><span>Python</span><span>SQL</span><span>ETL</span></div>
           <ProjectLink project={portal} />

@@ -13,9 +13,9 @@ export default function Hero() {
       <div className="hero-grid">
         <div className="hero-copy">
           <p className="eyebrow"><span className="status-dot" /> Analista de dados & Business Intelligence</p>
-          <h1>Dados que<br /><em>contam</em> o que<br />importa.</h1>
+          <h1>Abraão<br /><em>Leopoldino.</em></h1>
           <p className="hero-intro">
-            Olá, sou Abraão. Transformo bases complexas em análises claras, da preparação dos dados à decisão que elas ajudam a tomar.
+            Transformo bases complexas em análises claras, da preparação dos dados à decisão que elas ajudam a tomar.
           </p>
           <div className="hero-actions">
             <Link to="/#projetos" className="button-primary">Explorar projetos <span aria-hidden="true">↗</span></Link>

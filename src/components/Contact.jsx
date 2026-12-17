@@ -17,7 +17,7 @@ export default function Contact() {
   return (
     <section id="contato" className="contact-section section-pad">
       <div className="contact-top"><span className="section-index">04 / Contato</span><span>Tem um desafio em dados?</span></div>
-      <h2>Vamos transformar<br /><em>perguntas em respostas.</em></h2>
+      <h2>Vamos <em>conversar.</em></h2>
       <p>Estou aberto a projetos e oportunidades em análise de dados e Business Intelligence. Conte o que você tem em mente.</p>
       <div className="contact-actions">
         <a className="contact-email" href={`mailto:${email}`}>{email} <span aria-hidden="true">↗</span></a>
