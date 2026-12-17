@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#131316" stroke="#26262D" stroke-width="2"/>
-  <rect x="12" y="8" width="40" height="3" rx="1.5" fill="#FF5C42"/>
-  <text x="32" y="44" font-family="'Chakra Petch', system-ui, sans-serif" font-size="30" font-weight="700" fill="#EEEEF0" text-anchor="middle" letter-spacing="-1">AL</text>
-  <circle cx="48" cy="48" r="3" fill="#FF5C42"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 36" width="44" height="36" fill="none">
+  <rect x="0.5" y="0.5" width="43" height="35" rx="7" fill="#1B1B20" />
+  <path d="M5 29C10 23 15 13 18.5 7C19.5 5.3 20.5 5.8 20 8.5C19.2 13 17.5 22 17 28" fill="none" stroke="#F1F1F4" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M8.5 20.5C13 19.2 17.5 18.5 21.5 18.5" fill="none" stroke="#F1F1F4" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M27.5 6.5C26 14 23.8 22 23 26.8C22.6 29.2 24.5 30 28 29C32.5 27.7 36.5 25.5 39.5 23.2" fill="none" stroke="#C84B28" stroke-width="2.5" stroke-linecap="round" />
 </svg>

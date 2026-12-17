@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import GoiasMap from './GoiasMap';
+import useCountUp from '../hooks/useCountUp';
 
 export default function Hero() {
+  const [countRef, municipalityCount] = useCountUp(246);
   return (
     <section id="sobre" className="hero-section">
       <div className="hero-topline">
@@ -30,7 +32,7 @@ export default function Hero() {
         <div className="hero-visual" aria-label="Mapa interativo dos municípios de Goiás">
           <div className="map-heading"><span>Campo de atuação</span><span>15°55′S · 50°08′W</span></div>
           <GoiasMap />
-          <div className="map-footer"><strong>246</strong><span>municípios em Goiás<br />representados nos painéis do TCM-GO</span></div>
+          <div className="map-footer" ref={countRef}><strong aria-hidden="true">{municipalityCount}</strong><span className="sr-only">246</span><span>municípios em Goiás<br />representados nos painéis do TCM-GO</span></div>
           <span className="map-side-label" aria-hidden="true">GOIÁS / BRASIL</span>
         </div>
       </div>

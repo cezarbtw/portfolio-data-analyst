@@ -8,28 +8,31 @@ import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ProjectDetail from './pages/ProjectDetail';
+import Reveal from './components/Reveal';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    let retry;
     if (hash) {
       const targetId = hash.replace('#', '');
       const attemptScroll = () => {
         const el = document.getElementById(targetId);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
+          const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+          el.scrollIntoView({ behavior });
           return true;
         }
         return false;
       };
       if (!attemptScroll()) {
-        setTimeout(attemptScroll, 80);
+        retry = window.setTimeout(attemptScroll, 80);
       }
-      return;
+      return () => window.clearTimeout(retry);
     }
 
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname, hash]);
 
   return null;
@@ -45,9 +48,9 @@ function Home() {
       <main className="site-main">
         <Hero />
         <Projects />
-        <Experience />
-        <Skills />
-        <Contact />
+        <Reveal><Experience /></Reveal>
+        <Reveal><Skills /></Reveal>
+        <Reveal><Contact /></Reveal>
       </main>
 
       <Footer />
@@ -56,14 +59,17 @@ function Home() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
   return (
     <>
       <ScrollManager />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/projetos/:slug" element={<ProjectDetail />} />
-        <Route path="*" element={<Home />} />
-      </Routes>
+      <div className="route-enter" key={pathname}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projetos/:slug" element={<ProjectDetail />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </div>
     </>
   );
 }

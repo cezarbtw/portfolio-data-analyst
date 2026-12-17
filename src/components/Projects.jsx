@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
 import NerPipelineSvg from './NerPipelineSvg';
+import Reveal from './Reveal';
 
 const preview = '/dashboards/tcmgo-paineis-preview.gif';
 
@@ -11,6 +12,7 @@ function ProjectLink({ project, children = 'Ver estudo de caso' }) {
 
 export default function Projects() {
   const [portal, ner, commercial, ...otherProjects] = projects;
+  const [openProject, setOpenProject] = useState(null);
 
   return (
     <section id="projetos" className="projects-section section-pad">
@@ -22,7 +24,7 @@ export default function Projects() {
         </div>
       </div>
 
-      <article className="featured-project">
+      <Reveal><article className="featured-project">
         <div className="featured-copy">
           <div className="project-meta"><span>01 · Dados públicos</span><span>2024</span></div>
           <p className="project-kicker">Projeto em destaque / TCM-GO</p>
@@ -41,10 +43,10 @@ export default function Projects() {
           </Link>
           <div className="visual-caption"><span>Águas · Esgoto · Resíduos · Drenagem · Gestão</span><span>Ver telas completas ↗</span></div>
         </div>
-      </article>
+      </article></Reveal>
 
       <div className="project-pair">
-        <article className="side-project">
+        <Reveal><article className="side-project">
           <div className="project-meta"><span>02 · Auditoria de dados</span><span>2024</span></div>
           <div className="side-visual ner-visual"><NerPipelineSvg /></div>
           <div className="side-content">
@@ -52,8 +54,8 @@ export default function Projects() {
             <p>{ner.shortSummary}</p>
             <div className="side-footer"><span>Python · SQL · API</span><ProjectLink project={ner} children="Ler o caso" /></div>
           </div>
-        </article>
-        <article className="side-project">
+        </article></Reveal>
+        <Reveal delay={90}><article className="side-project">
           <div className="project-meta"><span>03 · Business Intelligence</span><span>2023</span></div>
           <Link to={`/projetos/${commercial.slug}`} className="side-visual dashboard-visual" aria-label="Abrir estudo de caso do dashboard comercial">
             <img src={commercial.image} alt={commercial.imageCaption} loading="lazy" />
@@ -63,20 +65,41 @@ export default function Projects() {
             <p>{commercial.shortSummary}</p>
             <div className="side-footer"><span>Power BI · DAX</span><ProjectLink project={commercial} children="Ler o caso" /></div>
           </div>
-        </article>
+        </article></Reveal>
       </div>
 
-      <div className="more-projects">
+      <Reveal><div className="more-projects">
         <div className="more-heading"><span>Outras investigações</span><span>04 — 06</span></div>
-        {otherProjects.map((project) => (
-          <Link className="project-row" to={`/projetos/${project.slug}`} key={project.id}>
-            <span className="row-number">{project.number}</span>
-            <span className="row-title">{project.title}</span>
-            <span className="row-year">{project.year}</span>
-            <span className="row-arrow" aria-hidden="true">↗</span>
-          </Link>
-        ))}
-      </div>
+        {otherProjects.map((project) => {
+          const isOpen = openProject === project.id;
+          const panelId = `project-panel-${project.number}`;
+          const buttonId = `project-trigger-${project.number}`;
+          return <div className={`project-accordion-item${isOpen ? ' is-open' : ''}`} key={project.id}>
+            <button
+              type="button"
+              className="project-row project-accordion-trigger"
+              id={buttonId}
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              onClick={() => setOpenProject(isOpen ? null : project.id)}
+            >
+              <span className="row-number">{project.number}</span>
+              <span className="row-title">{project.title}</span>
+              <span className="row-year">{project.year}</span>
+              <span className="row-arrow" aria-hidden="true">+</span>
+            </button>
+            <div className="project-accordion-panel" id={panelId} role="region" aria-labelledby={buttonId} aria-hidden={!isOpen} inert={!isOpen}>
+              <div className="project-accordion-panel-inner">
+                <div className="project-accordion-content">
+                  <p>{project.shortSummary || project.summary}</p>
+                  <span>{project.tools}</span>
+                  <ProjectLink project={project} children="Ver estudo de caso" />
+                </div>
+              </div>
+            </div>
+          </div>;
+        })}
+      </div></Reveal>
     </section>
   );
 }

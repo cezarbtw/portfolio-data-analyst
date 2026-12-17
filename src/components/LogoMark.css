@@ -1,0 +1,37 @@
+.logo-mark {
+  display: block;
+  width: 38px;
+  height: 30px;
+  flex: none;
+  overflow: visible;
+  color: var(--ink);
+  transition: transform var(--motion-medium, 240ms) var(--ease-out, ease-out);
+}
+
+.logo-mark__stroke {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: logo-mark-draw 700ms var(--ease-out, ease-out) both;
+}
+
+.logo-mark__stroke--second { animation-delay: 90ms; }
+.logo-mark__stroke--accent { animation-delay: 160ms; }
+
+.brand:hover .logo-mark,
+.brand:focus-visible .logo-mark {
+  transform: translateY(-2px) rotate(-3deg);
+}
+
+@keyframes logo-mark-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark,
+  .logo-mark__stroke {
+    animation: none;
+    transition: none;
+  }
+}

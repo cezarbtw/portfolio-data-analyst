@@ -13,26 +13,6 @@ export default function GoiasMap() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Onda de "acender" ao carregar (≤1s) — respeita prefers-reduced-motion
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const municipios = goiasData.municipios;
-    const total = municipios.length;
-    const totalDuration = 1000;
-
-    municipios.forEach((m, idx) => {
-      const delay = (idx / total) * totalDuration;
-      setTimeout(() => {
-        const el = svgRef.current?.querySelector(`[data-id="${m.id}"]`);
-        if (!el) return;
-        el.classList.add('mapa-aceso');
-        setTimeout(() => el.classList.remove('mapa-aceso'), 200);
-      }, delay);
-    });
-  }, []);
-
   const handleMouseEnter = useCallback((e, name) => {
     if (isMobile) return;
     const svgEl = svgRef.current;
@@ -66,7 +46,8 @@ export default function GoiasMap() {
       </div>
 
       {/* ─── SVG da Malha de Goiás ─── */}
-      <div className="relative flex justify-center py-1">
+      <div className="relative flex justify-center py-1 map-stage">
+        <span className="map-scanline" aria-hidden="true" />
         <svg
           ref={svgRef}
           viewBox={`0 0 ${goiasData.width} ${goiasData.height}`}
@@ -79,15 +60,10 @@ export default function GoiasMap() {
             {goiasData.municipios.map((m) => (
               <path
                 key={m.id}
-                data-id={m.id}
                 d={m.d}
-                className="mapa-municipio focus:fill-[var(--accent)] outline-none"
-                tabIndex={0}
-                aria-label={m.name}
+                className="mapa-municipio"
                 onMouseEnter={(e) => handleMouseEnter(e, m.name)}
                 onMouseLeave={handleMouseLeave}
-                onFocus={(e) => handleMouseEnter(e, m.name)}
-                onBlur={handleMouseLeave}
                 onTouchStart={() => handleTouch(m.name)}
                 onClick={() => handleTouch(m.name)}
               />
@@ -121,7 +97,7 @@ export default function GoiasMap() {
               Município: {activeMunicipality.name}
             </span>
           ) : (
-            <span>Passe o mouse para ver cada município</span>
+            <span>{isMobile ? 'Toque no mapa para ver o município' : 'Passe o mouse para ver cada município'}</span>
           )}
         </div>
         <span className="font-mono text-[11px] text-[var(--muted)]">Malha IBGE</span>

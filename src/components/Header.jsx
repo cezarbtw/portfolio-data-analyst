@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import LogoMark from './LogoMark';
 
 const links = [
   { label: 'Projetos', href: '/#projetos' },
@@ -26,7 +27,7 @@ export default function Header() {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand" to="/" aria-label="Abraão Leopoldino, voltar ao início">
-          <span className="brand-mark">AL<span className="brand-dot">.</span></span>
+          <LogoMark />
           <span className="brand-name">Abraão Leopoldino<small>Dados & inteligência</small></span>
         </Link>
         <nav className={`site-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Navegação principal" id="site-navigation">

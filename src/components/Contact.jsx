@@ -1,14 +1,19 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const email = 'abraaocezarIL@outlook.com';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const resetTimer = useRef(null);
+
+  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
+
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      window.clearTimeout(resetTimer.current);
+      resetTimer.current = window.setTimeout(() => setCopied(false), 2400);
     } catch {
       window.location.href = `mailto:${email}`;
     }
@@ -21,7 +26,7 @@ export default function Contact() {
       <p>Estou aberto a projetos e oportunidades em análise de dados e Business Intelligence. Conte o que você tem em mente.</p>
       <div className="contact-actions">
         <a className="contact-email" href={`mailto:${email}`}>{email} <span aria-hidden="true">↗</span></a>
-        <button type="button" className="copy-email" onClick={copyEmail}>{copied ? 'Copiado ✓' : 'Copiar e-mail'}</button>
+        <button type="button" className={`copy-email${copied ? ' is-copied' : ''}`} onClick={copyEmail} aria-live="polite">{copied ? 'Copiado! ✓' : 'Copiar e-mail'}</button>
       </div>
       <div className="contact-socials">
         <a href="https://www.linkedin.com/in/cezarinaciol/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>

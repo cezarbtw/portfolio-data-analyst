@@ -2,45 +2,65 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tokens shared by the home page and project details. */
+/* Shared design tokens for the home page, case studies and Tailwind utilities. */
 
 @layer base {
   :root {
-    color-scheme: dark;
-    --bg: #131316;
-    --surface: #1b1b20;
-    --surface-hover: #25252b;
-    --line: #383840;
-    --ink: #f1f1f4;
-    --muted: #b4b4c0;
-    --accent: #ff6a50;
-    --accent-subtle: rgba(255, 106, 80, 0.12);
-    --map-stroke: rgba(244, 241, 234, 0.40);
-    --map-fill: transparent;
-    --map-hover-fill: rgba(255, 106, 80, 0.25);
-    --header-height: 72px;
-  }
-
-  [data-theme="light"] {
     color-scheme: light;
     --bg: #f8f8fa;
     --surface: #ffffff;
     --surface-hover: #f0f0f4;
     --line: #dbdbe3;
     --ink: #17171c;
-    --muted: #52525d;
-    --accent: #c34129;
-    --accent-subtle: rgba(195, 65, 41, 0.10);
+    --muted: #4b4b57;
+    --accent: #bc3e27;
+    --accent-solid: #b63822;
+    --accent-solid-ink: #fff;
+    --accent-subtle: rgba(188, 62, 39, 0.10);
     --map-stroke: rgba(23, 23, 28, 0.40);
     --map-fill: transparent;
-    --map-hover-fill: rgba(195, 65, 41, 0.25);
+    --map-hover-fill: rgba(188, 62, 39, 0.25);
+    --canvas: var(--bg);
+    --rule: var(--line);
+    --strong: var(--ink);
+    --display: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+    --sans: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-card: 18px;
+    --radius-pill: 999px;
+    --ease-out: cubic-bezier(.2, .75, .2, 1);
+    --ease-in-out: cubic-bezier(.45, 0, .2, 1);
+    --duration-fast: 180ms;
+    --duration-ui: 260ms;
+    --duration-reveal: 620ms;
+    --motion-medium: var(--duration-ui);
+    --header-height: 72px;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #131316;
+    --surface: #1b1b20;
+    --surface-hover: #25252b;
+    --line: #383840;
+    --ink: #f1f1f4;
+    --muted: #c0c0c9;
+    --accent: #ff806b;
+    --accent-solid: #bf3f28;
+    --accent-solid-ink: #fff;
+    --accent-subtle: rgba(255, 128, 107, 0.12);
+    --map-stroke: rgba(244, 241, 234, 0.40);
+    --map-fill: transparent;
+    --map-hover-fill: rgba(255, 128, 107, 0.25);
   }
 
   html {
     scroll-behavior: smooth;
     background-color: var(--bg);
     color: var(--ink);
-    font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+    font-family: var(--sans);
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -63,8 +83,8 @@
 
   /* Seleção de texto */
   ::selection {
-    background-color: var(--accent);
-    color: #FFFFFF;
+    background-color: var(--accent-solid);
+    color: var(--accent-solid-ink);
   }
 }
 
@@ -90,7 +110,7 @@
     width: 0;
     height: 1px;
     background-color: currentColor;
-    transition: width 200ms ease;
+    transition: width var(--duration-ui) var(--ease-out);
   }
   .link-underline:hover::after {
     width: 100%;
@@ -111,7 +131,7 @@
     height: 2px;
     background-color: var(--accent);
     opacity: 0.75;
-    transition: opacity 200ms ease, height 200ms ease, transform 200ms ease;
+    transition: opacity var(--duration-ui) var(--ease-out), height var(--duration-ui) var(--ease-out);
   }
   .link-email-underline:hover::after {
     opacity: 1;
@@ -121,7 +141,7 @@
   /* Ícone de seta externa com movimento no hover */
   .arrow-ext {
     display: inline-block;
-    transition: transform 150ms ease;
+    transition: transform var(--duration-fast) var(--ease-out);
   }
   *:hover > .arrow-ext {
     transform: translate(2px, -2px);
@@ -139,7 +159,7 @@
   stroke: var(--map-stroke);
   stroke-width: 1px;
   vector-effect: non-scaling-stroke;
-  transition: fill 140ms ease, stroke 140ms ease;
+  transition: fill var(--duration-fast) var(--ease-out), stroke var(--duration-fast) var(--ease-out);
   cursor: pointer;
 }
 
@@ -155,6 +175,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
