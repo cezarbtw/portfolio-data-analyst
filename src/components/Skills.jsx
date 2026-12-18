@@ -10,6 +10,7 @@ const groups = [
 export default function Skills() {
   return (
     <section id="competencias" className="skills-section section-pad">
+      <div className="section-shell">
       <div className="section-intro">
         <span className="section-index">03 / Competências</span>
         <div><h2>Competências <em>técnicas.</em></h2><p>A escolha técnica começa pelo problema que os dados precisam resolver.</p></div>
@@ -23,6 +24,7 @@ export default function Skills() {
             <span className="skill-tools">{group.skills}</span>
           </article>
         ))}
+      </div>
       </div>
     </section>
   );

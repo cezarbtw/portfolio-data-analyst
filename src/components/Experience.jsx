@@ -20,6 +20,7 @@ const experiences = [
 export default function Experience() {
   return (
     <section id="experiencia" className="experience-section section-pad">
+      <div className="section-shell">
       <div className="section-intro">
         <span className="section-index">02 / Experiência</span>
         <div><h2>Experiência <em>profissional.</em></h2><p>Trabalho com problemas reais de dados, da extração à apresentação dos resultados.</p></div>
@@ -36,6 +37,7 @@ export default function Experience() {
             <p className="timeline-description">{item.description}</p>
           </article>
         ))}
+      </div>
       </div>
     </section>
   );

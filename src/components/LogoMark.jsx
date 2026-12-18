@@ -2,17 +2,18 @@ import React from 'react';
 import './LogoMark.css';
 
 /** The three original strokes of Abraão Leopoldino's AL monogram. */
-export default function LogoMark() {
+export default function LogoMark({ className = '', decorative = false }) {
   return (
     <svg
-      className="logo-mark"
+      className={`logo-mark ${className}`.trim()}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 44 36"
       width="38"
       height="30"
       fill="none"
-      role="img"
-      aria-label="AL"
+      role={decorative ? undefined : 'img'}
+      aria-label={decorative ? undefined : 'AL'}
+      aria-hidden={decorative ? 'true' : undefined}
     >
       <path
         className="logo-mark__stroke logo-mark__stroke--first"
@@ -36,7 +37,7 @@ export default function LogoMark() {
         className="logo-mark__stroke logo-mark__stroke--accent"
         d="M27.5 6.5C26 14 23.8 22 23 26.8C22.6 29.2 24.5 30 28 29C32.5 27.7 36.5 25.5 39.5 23.2"
         fill="none"
-        stroke="#C84B28"
+        stroke="var(--signal, #F3D88C)"
         strokeWidth="2.5"
         strokeLinecap="round"
         pathLength="1"

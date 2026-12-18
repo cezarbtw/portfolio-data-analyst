@@ -2,33 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Shared design tokens for the home page, case studies and Tailwind utilities. */
+/* Atlas Noturno: one set of tokens shared by CSS, Tailwind and case studies. */
 
 @layer base {
   :root {
-    color-scheme: light;
-    --bg: #f8f8fa;
-    --surface: #ffffff;
-    --surface-hover: #f0f0f4;
-    --line: #dbdbe3;
-    --ink: #17171c;
-    --muted: #4b4b57;
-    --accent: #bc3e27;
-    --accent-solid: #b63822;
-    --accent-solid-ink: #fff;
-    --accent-subtle: rgba(188, 62, 39, 0.10);
-    --map-stroke: rgba(23, 23, 28, 0.40);
+    color-scheme: dark;
+    --bg: #0b1020;
+    --surface: #17243c;
+    --surface-hover: #1c2b46;
+    --surface-raised: #22324d;
+    --line: #34435c;
+    --ink: #f4f7fc;
+    --muted: #b7c4d8;
+    --accent: #a8bcff;
+    --accent-solid: #a8bcff;
+    --accent-solid-ink: #0b1020;
+    --accent-subtle: rgba(168, 188, 255, 0.15);
+    --signal: #f3d88c;
+    --contrast-bg: #eaf0f8;
+    --contrast-ink: #111a2b;
+    --map-stroke: rgba(207, 224, 255, 0.58);
     --map-fill: transparent;
-    --map-hover-fill: rgba(188, 62, 39, 0.25);
+    --map-hover-fill: rgba(168, 188, 255, 0.22);
     --canvas: var(--bg);
     --rule: var(--line);
     --strong: var(--ink);
     --display: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
     --sans: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
     --mono: 'JetBrains Mono', ui-monospace, monospace;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-card: 18px;
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-card: 24px;
     --radius-pill: 999px;
     --ease-out: cubic-bezier(.2, .75, .2, 1);
     --ease-in-out: cubic-bezier(.45, 0, .2, 1);
@@ -39,21 +43,24 @@
     --header-height: 72px;
   }
 
-  [data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #131316;
-    --surface: #1b1b20;
-    --surface-hover: #25252b;
-    --line: #383840;
-    --ink: #f1f1f4;
-    --muted: #c0c0c9;
-    --accent: #ff806b;
-    --accent-solid: #bf3f28;
-    --accent-solid-ink: #fff;
-    --accent-subtle: rgba(255, 128, 107, 0.12);
-    --map-stroke: rgba(244, 241, 234, 0.40);
-    --map-fill: transparent;
-    --map-hover-fill: rgba(255, 128, 107, 0.25);
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #edf2f9;
+    --surface: #ffffff;
+    --surface-hover: #e4ebf7;
+    --surface-raised: #f7f9fd;
+    --line: #cbd6e6;
+    --ink: #111a2b;
+    --muted: #465670;
+    --accent: #3757c9;
+    --accent-solid: #3757c9;
+    --accent-solid-ink: #ffffff;
+    --accent-subtle: rgba(55, 87, 201, 0.11);
+    --signal: #83520d;
+    --contrast-bg: #13213a;
+    --contrast-ink: #f4f7fc;
+    --map-stroke: rgba(24, 43, 78, 0.58);
+    --map-hover-fill: rgba(55, 87, 201, 0.19);
   }
 
   html {
@@ -149,10 +156,8 @@
 }
 
 /* ═════════════════════════════════════════════════════════════
-   MAPA DE GOIÁS — CONVENSÃO DE CONTRASTE EXATO
-   Contorno: Dark = rgba(244,241,234,0.38) | Light = rgba(18,18,18,0.38)
-   Fill: transparente (sem branco no modo claro)
-   Hover: fill 25% coral, contorno 100% coral
+   MAPA DE GOIÁS — TRAÇOS VISÍVEIS NOS DOIS TEMAS
+   Contorno e realce vêm dos tokens acima.
    ═════════════════════════════════════════════════════════════ */
 .mapa-municipio {
   fill: var(--map-fill, transparent);

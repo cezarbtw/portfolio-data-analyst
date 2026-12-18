@@ -1,171 +1,20 @@
-/* Small, purposeful motion. All reveal content stays visible if JS is unavailable. */
-@keyframes hero-enter {
-  from { opacity: 0; transform: translate3d(0, 18px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+/* Motion for React owns entrance, scroll and route animation. CSS handles tactile hover. */
+.project-card { transition: transform var(--duration-ui) var(--ease-out), border-color var(--duration-ui), box-shadow var(--duration-ui); }
+.project-card:hover, .project-card:focus-within { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 58%, var(--line)); box-shadow: 0 21px 52px rgba(0, 0, 0, .2); }
+.preview-image-link img, .dashboard-visual img, .ner-visual svg { transition: transform 520ms var(--ease-out); }
+.project-card:hover .preview-image-link img, .project-card:hover .dashboard-visual img, .project-card:hover .ner-visual svg { transform: scale(1.035); }
+.button-primary > span, .text-link > span, .project-link > span, .contact-email > span { display: inline-block; transition: transform var(--duration-fast) var(--ease-out); }
+.button-primary:hover > span, .button-primary:focus-visible > span, .text-link:hover > span, .text-link:focus-visible > span, .project-link:hover > span, .project-link:focus-visible > span, .contact-email:hover > span, .contact-email:focus-visible > span { transform: translate(3px, -3px); }
+.copy-email { transition: transform var(--duration-fast), background var(--duration-fast); }
+.copy-email:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--accent-solid-ink) 9%, transparent); }
+.copy-email.is-copied { background: color-mix(in srgb, var(--accent-solid-ink) 14%, transparent); }
+@media (hover: none) {
+  .project-card:hover { transform: none; box-shadow: none; }
+  .project-card::before { display: none; }
 }
-
-@keyframes route-enter {
-  from { opacity: .82; }
-  to { opacity: 1; }
-}
-
-.route-enter { animation: route-enter var(--duration-ui) ease-out both; }
-.hero-copy > .eyebrow,
-.hero-copy > h1,
-.hero-copy > .hero-intro,
-.hero-copy > .hero-actions,
-.hero-copy > .hero-note,
-.hero-visual {
-  animation: hero-enter var(--duration-reveal) var(--ease-out) both;
-}
-.hero-copy > h1 { animation-delay: 80ms; }
-.hero-copy > .hero-intro { animation-delay: 160ms; }
-.hero-copy > .hero-actions { animation-delay: 240ms; }
-.hero-copy > .hero-note { animation-delay: 310ms; }
-.hero-visual { animation-delay: 190ms; }
-
-.scroll-reveal {
-  display: flow-root;
-  transition: opacity var(--duration-reveal) var(--ease-out), transform var(--duration-reveal) var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.scroll-reveal.is-pending { opacity: 0; transform: translate3d(0, 22px, 0); }
-.scroll-reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
-
-.hero-visual .mapa-municipio {
-  transition: stroke var(--duration-fast) ease, fill var(--duration-fast) ease, opacity var(--duration-fast) ease;
-}
-.map-stage { isolation: isolate; }
-.map-scanline {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent 44%, color-mix(in srgb, var(--accent) 13%, transparent) 50%, transparent 56%);
-  opacity: 0;
-  transform: translate3d(0, -70%, 0);
-  animation: map-scan 2.8s .8s ease-out 1 both;
-}
-@keyframes map-scan {
-  0% { opacity: 0; transform: translate3d(0, -70%, 0); }
-  20% { opacity: .5; }
-  80% { opacity: .5; }
-  100% { opacity: 0; transform: translate3d(0, 70%, 0); }
-}
-
-.featured-project,
-.side-project {
-  transition: transform var(--duration-ui) var(--ease-out), border-color var(--duration-ui) ease, box-shadow var(--duration-ui) ease;
-}
-.featured-project:hover,
-.side-project:hover {
-  transform: translate3d(0, -4px, 0);
-  border-color: color-mix(in srgb, var(--accent) 36%, var(--line));
-  box-shadow: 0 16px 38px color-mix(in srgb, var(--ink) 10%, transparent);
-}
-.preview-image-link img,
-.dashboard-visual img,
-.ner-visual svg {
-  transition: transform 460ms var(--ease-out);
-}
-.featured-project:hover .preview-image-link img,
-.side-project:hover .dashboard-visual img,
-.side-project:hover .ner-visual svg { transform: scale(1.025); }
-.project-pair > .scroll-reveal { min-width: 0; height: 100%; }
-.project-pair .side-project { height: 100%; }
-
-.button-primary > span,
-.text-link > span,
-.project-link > span,
-.contact-email > span {
-  display: inline-block;
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-.button-primary:hover > span,
-.button-primary:focus-visible > span,
-.text-link:hover > span,
-.text-link:focus-visible > span,
-.project-link:hover > span,
-.project-link:focus-visible > span,
-.contact-email:hover > span,
-.contact-email:focus-visible > span { transform: translate3d(3px, -3px, 0); }
-
-.project-accordion-trigger {
-  width: 100%;
-  margin: 0;
-  border-width: 0 0 1px;
-  border-style: solid;
-  border-color: var(--line);
-  background: transparent;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.project-accordion-trigger .row-arrow { transition: transform var(--duration-ui) var(--ease-out); }
-.project-accordion-item.is-open .row-arrow { transform: rotate(45deg); }
-.project-accordion-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition: grid-template-rows 420ms var(--ease-in-out), visibility 0s 420ms;
-}
-.project-accordion-item.is-open .project-accordion-panel {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  transition: grid-template-rows 420ms var(--ease-in-out), visibility 0s;
-}
-.project-accordion-panel-inner { min-height: 0; overflow: hidden; }
-.project-accordion-content {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px 26px;
-  padding: 20px 24px 27px 95px;
-  opacity: 0;
-  transform: translate3d(0, -8px, 0);
-  transition: opacity var(--duration-ui) ease, transform var(--duration-ui) var(--ease-out);
-}
-.project-accordion-item.is-open .project-accordion-content { opacity: 1; transform: translate3d(0, 0, 0); }
-.project-accordion-content p { flex-basis: 100%; max-width: 670px; margin: 0; color: var(--muted); font: 400 14px/1.65 var(--sans); }
-.project-accordion-content > span { color: var(--muted); font: 500 11px/1.5 var(--mono); }
-.project-accordion-content .project-link { margin-left: auto; white-space: nowrap; }
-
-.copy-email { transition: color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-out); }
-.copy-email.is-copied { color: var(--accent); transform: translate3d(0, -2px, 0); }
-
-@media (max-width: 600px) {
-  .project-accordion-content { padding: 18px 8px 25px 48px; }
-  .project-accordion-content .project-link { margin-left: 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .route-enter,
-  .hero-copy > .eyebrow,
-  .hero-copy > h1,
-  .hero-copy > .hero-intro,
-  .hero-copy > .hero-actions,
-  .hero-copy > .hero-note,
-  .hero-visual,
-  .map-scanline { animation: none !important; }
-  .scroll-reveal,
-  .scroll-reveal.is-pending,
-  .scroll-reveal.is-visible { opacity: 1; transform: none; transition: none; }
-  .featured-project,
-  .side-project,
-  .preview-image-link img,
-  .dashboard-visual img,
-  .ner-visual svg,
-  .button-primary > span,
-  .text-link > span,
-  .project-link > span,
-  .contact-email > span,
-  .project-accordion-trigger .row-arrow,
-  .project-accordion-panel,
-  .project-accordion-content,
-  .copy-email { transition-duration: 0ms !important; }
-  .featured-project:hover,
-  .side-project:hover,
-  .featured-project:hover .preview-image-link img,
-  .side-project:hover .dashboard-visual img,
-  .side-project:hover .ner-visual svg { transform: none; }
+  .project-card, .project-card::before, .preview-image-link img, .dashboard-visual img, .ner-visual svg,
+  .button-primary > span, .text-link > span, .project-link > span, .contact-email > span, .copy-email { transition: none !important; }
+  .project-card:hover, .project-card:focus-within, .project-card:hover img, .project-card:hover svg,
+  .button-primary:hover > span, .text-link:hover > span, .project-link:hover > span, .contact-email:hover > span { transform: none !important; }
 }

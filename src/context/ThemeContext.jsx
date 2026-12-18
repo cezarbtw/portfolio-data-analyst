@@ -9,11 +9,11 @@ export function ThemeProvider({ children }) {
         const saved = localStorage.getItem('theme');
         if (saved === 'light' || saved === 'dark') return saved;
       } catch {
-        // Keep the light default when storage is unavailable.
+        // Keep the dark default when storage is unavailable.
       }
-      return 'light';
+      return 'dark';
     }
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {
@@ -21,7 +21,7 @@ export function ThemeProvider({ children }) {
     root.setAttribute('data-theme', theme);
     root.classList.toggle('dark', theme === 'dark');
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = theme === 'dark' ? '#131316' : '#f8f8fa';
+    if (themeColor) themeColor.content = theme === 'dark' ? '#0b1020' : '#edf2f9';
     try {
       localStorage.setItem('theme', theme);
     } catch {

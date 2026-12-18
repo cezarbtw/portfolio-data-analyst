@@ -3,16 +3,23 @@ import PixelIcon from './PixelIcon';
 
 export default function ImageLightbox({ image, onClose }) {
   const closeButtonRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!image) return;
 
+    const opener = document.activeElement;
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
+      } else if (e.key === 'Tab') {
+        // The close button is the only focusable control inside this dialog.
+        e.preventDefault();
+        closeButtonRef.current?.focus();
       }
     };
 
@@ -23,8 +30,9 @@ export default function ImageLightbox({ image, onClose }) {
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = originalOverflow;
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
     };
-  }, [image, onClose]);
+  }, [Boolean(image)]);
 
   if (!image) return null;
 

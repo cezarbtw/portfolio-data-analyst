@@ -1,24 +1,14 @@
-import { useLayoutEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 
-/** Animates once when the content enters the viewport; remains visible without IO. */
 export default function Reveal({ children, className = '', delay = 0 }) {
-  const nodeRef = useRef(null);
-
-  useLayoutEffect(() => {
-    const node = nodeRef.current;
-    if (!node || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    node.classList.add('is-pending');
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        node.classList.remove('is-pending');
-        node.classList.add('is-visible');
-        observer.disconnect();
-      }
-    }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  return <div ref={nodeRef} className={`scroll-reveal ${className}`} style={{ '--reveal-delay': `${delay}ms` }}>{children}</div>;
+  const reducedMotion = useReducedMotion();
+  return (
+    <motion.div className={`scroll-reveal ${className}`}
+      initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08, margin: '0px 0px -32px 0px' }}
+      transition={{ duration: reducedMotion ? 0 : 0.64, delay: reducedMotion ? 0 : delay / 1000, ease: [0.2, 0.75, 0.2, 1] }}>
+      {children}
+    </motion.div>
+  );
 }

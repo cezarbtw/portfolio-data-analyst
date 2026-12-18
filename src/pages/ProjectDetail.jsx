@@ -53,14 +53,14 @@ export default function ProjectDetail() {
     .join(' · ');
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-[var(--ink)]">
+    <div className="case-page min-h-screen flex flex-col bg-transparent text-[var(--ink)]">
       <Header />
 
-      <main className="flex-1 max-w-[1100px] w-full mx-auto px-5 sm:px-8 pt-[72px] pb-12 sm:pb-16">
+      <main className="case-main flex-1 max-w-[1100px] w-full mx-auto px-5 sm:px-8 pt-[72px] pb-12 sm:pb-16">
         <div className="pt-8 sm:pt-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* ─── BLOCO 1: Título e Resumo (Topo esquerdo no desktop, Topo no mobile) ─── */}
-            <div className="lg:col-span-8 lg:col-start-1 lg:row-start-1 max-w-[680px] min-w-0">
+            <div className="case-intro lg:col-span-8 lg:col-start-1 lg:row-start-1 max-w-[680px] min-w-0">
               <Link
                 to="/#projetos"
                 className="link-underline inline-flex items-center gap-1.5 font-body font-medium text-[15px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors mb-5"
@@ -73,7 +73,7 @@ export default function ProjectDetail() {
                 {project.context}
               </p>
 
-              <h1 className="font-display font-bold tracking-tight text-[clamp(1.75rem,4.2vw,2.85rem)] leading-[1.12] text-[var(--ink)] break-words">
+              <h1 className="case-title font-display font-bold tracking-tight text-[clamp(1.75rem,4.2vw,2.85rem)] leading-[1.12] text-[var(--ink)] break-words">
                 {project.title}
               </h1>
 
@@ -87,7 +87,7 @@ export default function ProjectDetail() {
               aria-label="Ficha do projeto"
               className="lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-[80px] min-w-0"
             >
-              <div className="rounded-card border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-6">
+              <div className="case-sheet rounded-card border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-6">
                 <h2 className="font-body font-semibold text-[15px] text-[var(--ink)] pb-3 mb-4 border-b border-[var(--line)]">
                   Ficha do projeto
                 </h2>
@@ -175,7 +175,7 @@ export default function ProjectDetail() {
             <div className="lg:col-span-8 lg:col-start-1 lg:row-start-2 max-w-[680px] min-w-0">
               {/* Bloco visual: Abas/Imagem ou Diagrama SVG (oculto se não houver) */}
               {hasVisual && (
-                <div className="mb-10 rounded-card border border-[var(--line)] bg-[var(--surface)] overflow-hidden">
+                <div className="case-visual mb-10 rounded-card border border-[var(--line)] bg-[var(--surface)] overflow-hidden">
                   {project.screens && project.screens.length > 0 ? (
                     <>
                       <div
@@ -190,9 +190,20 @@ export default function ProjectDetail() {
                               key={screen.id}
                               type="button"
                               role="tab"
+                              id={`screen-tab-${screen.id}`}
+                              aria-controls="screen-panel"
                               aria-selected={isActive}
+                              tabIndex={isActive ? 0 : -1}
                               onClick={() => setActiveScreenIndex(idx)}
-                              className={`px-4 py-2.5 font-body text-[14px] sm:text-[15px] whitespace-nowrap border-r border-[var(--line)] border-b-2 transition-colors cursor-pointer focus-visible:outline-none ${
+                              onKeyDown={(event) => {
+                                const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+                                if (!step) return;
+                                event.preventDefault();
+                                const next = (idx + step + project.screens.length) % project.screens.length;
+                                setActiveScreenIndex(next);
+                                document.getElementById(`screen-tab-${project.screens[next].id}`)?.focus();
+                              }}
+                              className={`px-4 py-2.5 font-body text-[14px] sm:text-[15px] whitespace-nowrap border-r border-[var(--line)] border-b-2 transition-colors cursor-pointer ${
                                 isActive
                                   ? 'bg-[var(--surface)] text-[var(--ink)] font-semibold border-b-[var(--accent)]'
                                   : 'bg-transparent text-[var(--muted)] hover:text-[var(--ink)] font-medium border-b-transparent'
@@ -204,11 +215,11 @@ export default function ProjectDetail() {
                         })}
                       </div>
 
-                      <div className="p-3 sm:p-5 bg-[var(--bg)]">
+                      <div className="p-3 sm:p-5 bg-[var(--bg)]" role="tabpanel" id="screen-panel" aria-labelledby={`screen-tab-${currentScreen.id}`}>
                         <button
                           type="button"
                           onClick={() => setLightboxImage(displayImage)}
-                          className="w-full rounded-sm border border-[var(--line)] bg-[#FFFFFF] p-1.5 overflow-hidden cursor-zoom-in block relative group/img focus-visible:outline-none"
+                          className="w-full rounded-sm border border-[var(--line)] bg-[#FFFFFF] p-1.5 overflow-hidden cursor-zoom-in block relative group/img"
                           aria-label={`Ampliar tela ${displayImage.title}`}
                         >
                           <img
@@ -216,7 +227,7 @@ export default function ProjectDetail() {
                             alt={displayImage.title}
                             className="w-full h-auto max-h-[480px] object-contain block mx-auto"
                           />
-                          <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 bg-[#131316]/85 rounded-card border border-[#FFFFFF]/20 font-body text-[12px] text-[#FFFFFF] opacity-0 group-hover/img:opacity-100 transition-opacity">
+                          <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 bg-[#0B1020]/85 rounded-card border border-[#FFFFFF]/20 font-body text-[12px] text-[#FFFFFF] opacity-0 group-hover/img:opacity-100 transition-opacity">
                             Ampliar imagem
                           </span>
                         </button>
@@ -232,7 +243,7 @@ export default function ProjectDetail() {
                       <button
                         type="button"
                         onClick={() => setLightboxImage(displayImage)}
-                        className="w-full rounded-sm border border-[var(--line)] bg-[#FFFFFF] p-1.5 overflow-hidden cursor-zoom-in block relative group/img focus-visible:outline-none"
+                        className="w-full rounded-sm border border-[var(--line)] bg-[#FFFFFF] p-1.5 overflow-hidden cursor-zoom-in block relative group/img"
                         aria-label={`Ampliar imagem de ${project.title}`}
                       >
                         <img
@@ -240,7 +251,7 @@ export default function ProjectDetail() {
                           alt={project.title}
                           className="w-full h-auto max-h-[480px] object-contain block mx-auto"
                         />
-                        <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 bg-[#131316]/85 rounded-card border border-[#FFFFFF]/20 font-body text-[12px] text-[#FFFFFF] opacity-0 group-hover/img:opacity-100 transition-opacity">
+                          <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 bg-[#0B1020]/85 rounded-card border border-[#FFFFFF]/20 font-body text-[12px] text-[#FFFFFF] opacity-0 group-hover/img:opacity-100 transition-opacity">
                           Ampliar imagem
                         </span>
                       </button>

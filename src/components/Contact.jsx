@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 const email = 'abraaocezarIL@outlook.com';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
   const resetTimer = useRef(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => () => window.clearTimeout(resetTimer.current), []);
 
@@ -26,7 +28,16 @@ export default function Contact() {
       <p>Estou aberto a projetos e oportunidades em análise de dados e Business Intelligence. Conte o que você tem em mente.</p>
       <div className="contact-actions">
         <a className="contact-email" href={`mailto:${email}`}>{email} <span aria-hidden="true">↗</span></a>
-        <button type="button" className={`copy-email${copied ? ' is-copied' : ''}`} onClick={copyEmail} aria-live="polite">{copied ? 'Copiado! ✓' : 'Copiar e-mail'}</button>
+        <button type="button" className={`copy-email${copied ? ' is-copied' : ''}`} onClick={copyEmail} aria-live="polite">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span key={copied ? 'copied' : 'copy'}
+              initial={reducedMotion ? false : { opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }} exit={reducedMotion ? undefined : { opacity: 0, y: -5 }}
+              transition={{ duration: reducedMotion ? 0 : .16 }}>
+              {copied ? 'Copiado! ✓' : 'Copiar e-mail'}
+            </motion.span>
+          </AnimatePresence>
+        </button>
       </div>
       <div className="contact-socials">
         <a href="https://www.linkedin.com/in/cezarinaciol/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>

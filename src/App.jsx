@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import { AnimatePresence, motion, MotionConfig, useReducedMotion, useScroll } from 'motion/react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
@@ -10,66 +11,74 @@ import Footer from './components/Footer';
 import ProjectDetail from './pages/ProjectDetail';
 import Reveal from './components/Reveal';
 
-function ScrollManager() {
-  const { pathname, hash } = useLocation();
-
+function ScrollManager({ pathname, hash }) {
   useEffect(() => {
-    let retry;
-    if (hash) {
-      const targetId = hash.replace('#', '');
-      const attemptScroll = () => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-          el.scrollIntoView({ behavior });
-          return true;
-        }
-        return false;
-      };
-      if (!attemptScroll()) {
-        retry = window.setTimeout(attemptScroll, 80);
-      }
-      return () => window.clearTimeout(retry);
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
     }
-
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    const targetId = decodeURIComponent(hash.slice(1));
+    let frame = 0;
+    let attempts = 0;
+    const seek = () => {
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      } else if (attempts++ < 60) {
+        frame = requestAnimationFrame(seek);
+      }
+    };
+    frame = requestAnimationFrame(seek);
+    return () => cancelAnimationFrame(frame);
   }, [pathname, hash]);
 
   return null;
 }
 
+function ReadingProgress() {
+  const { scrollYProgress } = useScroll({ trackContentSize: true });
+  return <motion.div className="reading-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />;
+}
+
 function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-[var(--ink)]">
-      {/* Cabeçalho fixo no topo com links e toggle de tema (h-[56px]) */}
+    <div className="site-page">
       <Header />
-
-      {/* Área de conteúdo centralizada (max-w ~1100px) */}
       <main className="site-main">
         <Hero />
+        <div className="tech-band" aria-label="Ferramentas de trabalho">
+          <div className="section-shell tech-band-inner"><span>Da fonte ao painel</span><div><span>Python</span><span>SQL</span><span>Power BI</span><span>ETL</span></div><span aria-hidden="true">GO ↗</span></div>
+        </div>
         <Projects />
         <Reveal><Experience /></Reveal>
         <Reveal><Skills /></Reveal>
         <Reveal><Contact /></Reveal>
       </main>
-
       <Footer />
     </div>
   );
 }
 
 export default function App() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const reducedMotion = useReducedMotion();
   return (
-    <>
-      <ScrollManager />
-      <div className="route-enter" key={pathname}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projetos/:slug" element={<ProjectDetail />} />
-          <Route path="*" element={<Home />} />
-        </Routes>
-      </div>
-    </>
+    <MotionConfig reducedMotion="user">
+      <ReadingProgress />
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div className="route-enter" key={location.pathname}
+          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
+          transition={{ duration: reducedMotion ? 0 : 0.24, ease: [0.2, 0.75, 0.2, 1] }}>
+          <ScrollManager pathname={location.pathname} hash={location.hash} />
+          <Routes location={location}>
+            <Route path="/" element={<Home />} />
+            <Route path="/projetos/:slug" element={<ProjectDetail />} />
+            <Route path="*" element={<Home />} />
+          </Routes>
+        </motion.div>
+      </AnimatePresence>
+    </MotionConfig>
   );
 }
